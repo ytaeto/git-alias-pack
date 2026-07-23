@@ -1,0 +1,13 @@
+# Entry point for the alias pack.
+# Include this file from ~/.gitconfig with:
+# git config --global include.path /path/to/git-alias-pack/.gitconfig
+[include]
+    path = git/aliases.gitconfig
+[init]
+    defaultBranch = main
+[push]
+    default = simple
+[fetch]
+    prune = true
+[rebase]
+    autoStash = true
