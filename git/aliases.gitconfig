@@ -1,0 +1,22 @@
+# Shared git aliases for day-to-day work.
+[alias]
+    st = status --short --branch
+    co = checkout
+    sw = switch
+    br = branch --sort=-committerdate --format='%(committerdate:short) %(refname:short)'
+    lg = log --graph --oneline --decorate --all
+    ll = log -1 --stat --patch
+    last = log -1 --format='%h %s'
+    df = diff --stat
+    dc = diff --cached
+    unstage = reset HEAD --
+    amend = commit --amend --no-edit
+    ri = rebase -i
+    cp = cherry-pick
+    wip = !git add -A && git commit -m 'wip'
+    save = !git add -A && git commit -m 'checkpoint'
+    cleanup = !git branch --merged | grep -v -E '^[*]|main|master' | xargs -r git branch -d
+    aliases = config --get-regexp '^alias[.]'
+    who = shortlog --summary --numbered
+    root = rev-parse --show-toplevel
+    push-safe = !"${GIT_ALIAS_PACK_HOME:-$HOME/.config/git-aliases}/bin/git-force-guard.sh"
